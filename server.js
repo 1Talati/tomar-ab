@@ -51,7 +51,7 @@ const wss=new WebSocketServer({server,maxPayload:2000});
 const tx=(ws,o)=>ws.readyState==1&&ws.send(JSON.stringify(o));
 // each player only receives what they are allowed to see
 function view(R,id){const s=R.S,i=s.players.findIndex(p=>p.id==id),u=s.players[i],end=s.phase=='end',ph=s.phase;
-const v={phase:ph,step:s.step,n:s.n,log:s.log,fx:s.fx,T:s.T,A:s.A,water:s.water,rej:s.rej,dis:s.dis,mi:s.mi,sj:s.sj,win:s.win,why:s.why,dropped:!!s.dropped,
+const v={phase:ph,step:s.step,n:s.n,log:s.log,fx:s.fx,T:s.T,A:s.A,water:s.water,rej:s.rej,dis:s.dis,mi:s.mi,sj:s.sj,last:s.last,win:s.win,why:s.why,dropped:!!s.dropped,
 players:s.players.map((p,j)=>({id:j==i?id:'',name:p.name,c:p.c,f:end||j==i||(u&&u.f=='A'&&p.f=='A')?p.f:null})),
 used:s.used&&{[i]:s.used[i]},peek:s.peek&&s.peek[i]?{[i]:s.peek[i]}:{},votes:Object.fromEntries(Object.keys(s.votes||{}).map(k=>[k,0]))};
 if((ph=='mirab'&&i==s.mi)||(ph=='sarjou'&&i==s.sj))v.hand=s.hand;if(ph=='veto'&&i==s.mi)v.keep=s.keep;return v}

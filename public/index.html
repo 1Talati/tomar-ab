@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>میراث میراب</title>
+<meta name="claude:search" content="میراث میراب، بازی نقش مخفی درباره تقسیم آب زاینده‌رود بر پایه طومار شیخ بهایی. تک‌نفره با کامپیوتر یا گروهی با کد اتاق. شبیه راز هیتلر.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c3b52;--deep:#082a3c;--tq:#1fb5ad;--paper:#f3e2b8;--ink:#3a2a14;--gold:#e8b04b;--red:#b8432f}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(var(--deep),var(--bg) 60%,#0e5a66);color:#fff;min-height:100vh;padding:env(safe-area-inset-top) 12px calc(90px + env(safe-area-inset-bottom));line-height:1.8}
+main{max-width:620px;margin:auto}
+h1,h2,h3{font-family:Lalezar,Tahoma;font-weight:400}h1{font-size:3rem;text-align:center;color:var(--gold);text-shadow:0 0 24px #e8b04b88}
+button,input,select{font:inherit;border-radius:10px;border:2px solid var(--gold);padding:8px 14px}
+button{background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer;margin:4px}button:active{transform:scale(.94)}button.no{background:var(--red);color:#fff;border-color:var(--red)}button:disabled{opacity:.4}
+input,select{background:var(--paper);color:var(--ink);width:100%;margin:4px 0}
+.paper{background:var(--paper);color:var(--ink);border-radius:6px;padding:12px 14px;margin:12px 0;border-block:9px solid #9b6b33;box-shadow:0 8px 24px #0006}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seat{background:#ffffff14;border:2px solid var(--tq);border-radius:40px 40px 8px 8px;text-align:center;padding:6px 2px;font-size:.75rem;overflow-wrap:anywhere}
+.seat i{font-size:1.7rem;font-style:normal;display:block}.seat.on{border-color:var(--gold);box-shadow:0 0 16px var(--gold)}
+.track{display:flex;gap:4px;margin:4px 0}.track b{flex:1;height:38px;border:2px dashed #9b6b33;border-radius:6px;display:grid;place-items:center}
+.T{background:var(--tq)!important;color:#fff}.A{background:var(--red)!important;color:#fff}.track b.f{border-style:solid;animation:pop .6s}
+.card{width:90px;height:130px;font-size:1.05rem}
+.tank{height:22px;background:#0003;border-radius:20px;overflow:hidden;border:2px solid #9b6b33}
+.tank div{height:100%;background:repeating-linear-gradient(115deg,#1fb5ad 0 14px,#37c9d6 14px 28px);animation:flow 2s linear infinite;transition:width 1s}
+.log{max-height:150px;overflow:auto;font-size:.85rem}
+#bridge{display:block;width:100%;max-width:620px;margin:0 auto}
+#chat{position:fixed;bottom:0;inset-inline:0;display:none;background:var(--deep);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.stamp{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:3.5rem Lalezar,Tahoma;color:var(--gold);text-shadow:0 4px 0 var(--red),0 0 30px #000;animation:stamp 1.8s forwards;text-align:center}
+.drop{position:fixed;top:-30px;font-size:1.6rem;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes flow{to{background-position:62px 0}}@keyframes pop{from{transform:scale(2) rotate(20deg)}}
+@keyframes stamp{0%{transform:scale(4);opacity:0}20%{transform:scale(1) rotate(-8deg);opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main><h1>میراث میراب</h1><svg id="bridge" viewBox="0 0 330 70"></svg><div id="app"></div></main>
+<div id="chat"><div style="display:flex;max-width:620px;margin:auto"><input id="msg" maxlength="80" placeholder="حرفت را به مجلس آب بزن…"><button id="send">بفرست</button></div></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),rnd=n=>Math.random()*n|0,shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let br='<rect y="56" width="330" height="14" fill="#1fb5ad" opacity=".6"/><rect x="5" y="8" width="320" height="50" fill="#d9a35f"/>';
+for(let i=0;i<11;i++){const x=10+i*29;br+=`<path d="M${x} 58V44q0-9 11-15q11 6 11 15v14z" fill="#e8b04b"/><path d="M${x+4} 25v-7q0-4 7-8q7 4 7 8v7z" fill="#0c3b52"/>`}$('#bridge').innerHTML=br;
+const C={madi:['مادی‌سالار','🌊','یک بار، وقتی میراب هستی، فرمان سرجوی را وتو کن.'],kad:['کدخدا','🏘️','اگر اهل انباشت باشی و پس از ۴ فرمان انباشت سرجوی شوی، جناحت برنده است.'],qas:['قاصد','🐎','یک بار، کارت اقبال (کارت بالای دسته) را عوض کن.'],div:['نماینده دیوان','📜','اگر پس از ۸ فرمان میراب شوی، جناحت برنده است.'],kesh:['کشاورز','🌾','قدرت ویژه ندارد؛ سلاحت زبان توست.'],baz:['معتمد بازار','⚖️','یک بار، کارت حذف‌شده سرجوی را ببین و اعلام کن.']};
+const chars=n=>['madi','kad','qas','div','kesh','baz','kesh','baz'].slice(0,n),NB={5:2,6:2,7:3,8:3},nm=c=>c=='T'?'طومار':'انباشت',BOTS=['رستم','گلناز','اصغر','پروین','بهرام','ترنج','نصرالله','ماهرخ'];
+let me,S=null,host=true,db=1,code='',seen={},writing=false,dirty=false,unsub=[],lastFx='';
+try{me=sessionStorage.mid}catch(e){}if(!me){me='p'+Math.random().toString(36).slice(2,10);try{sessionStorage.mid=me}catch(e){}}
+function tone(f){try{const a=tone.a||(tone.a=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.4);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.4)}catch(e){}}
+
+/* ---------- network ---------- */
+let sock,queue=[];
+try{me=localStorage.mtok}catch(e){}
+if(!me){me=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.mtok=me}catch(e){}}
+const remember=c=>{try{c?sessionStorage.room=c:sessionStorage.removeItem('room')}catch(e){}};
+function connect(){sock=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);
+sock.onopen=()=>{let r;try{r=sessionStorage.room}catch(e){}if(r)tx({t:'join',code:r});queue.splice(0).forEach(tx)};
+sock.onclose=()=>{alertBox('اتصال قطع شد؛ در حال اتصال دوباره…');setTimeout(connect,2000)};
+sock.onmessage=e=>{const m=JSON.parse(e.data);if(m.t=='err'){alertBox(m.msg);if(m.home){remember();home()}return}S=m.S;code=m.code;host=m.host;remember(code);render()}}
+function tx(o){if(sock.readyState==1)sock.send(JSON.stringify({token:me,...o}));else queue.push(o)}
+function send(k,v){tone(520);tx({t:'move',k,v,step:S.step})}
+function alertBox(t){const d=document.createElement('div');d.className='stamp';d.style.fontSize='1.4rem';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2000)}
+
+const P=i=>S.players[i],eligible=i=>i!=S.mi&&i!=S.last;
+/* ---------- view ---------- */
+const opts=()=>'<option value="">نقش تصادفی</option>'+Object.entries(C).map(([k,v])=>`<option value="${k}">${v[1]} ${v[0]}</option>`).join('');
+function home(){if(sock&&sock.readyState==1&&code){tx({t:'leave'});remember()}S=null;code='';host=true;$('#chat').style.display='none';
+$('#app').innerHTML=`<div class="paper">آب زاینده‌رود کم است. طبق طومار شیخ بهایی میراب برگزین، فرمان‌ها را مُهر بزن و انباشت‌گران پنهان را پیدا کن.
+<input id="name" maxlength="14" placeholder="نام تو"><select id="role" aria-label="نقش">${opts()}</select><select id="num" aria-label="تعداد">${[5,6,7,8].map(n=>`<option value="${n}">${n} بازیکن</option>`).join('')}</select>
+<button data-a="solo">بازی با کامپیوتر</button><button data-a="create" ${db?'':'disabled'}>ساخت اتاق گروهی</button>
+<input id="room" inputmode="numeric" placeholder="کد اتاق دوستت"><button data-a="join" ${db?'':'disabled'}>پیوستن به اتاق</button>${db?'':'<p>بازی گروهی فقط در صفحه منتشرشده و با ورود به حساب فعال می‌شود.</p>'}</div>
+<details class="paper"><summary>آموزش سریع</summary><p>هر دور: میراب یک سرجوی نامزد می‌کند و همه «مُهر» می‌زنند. اگر اکثریت موافق باشند، میراب از ۳ کارت یکی را مخفیانه حذف می‌کند و سرجوی از ۲ کارت یکی را جاری می‌کند.</p><p><b>اهل طومار:</b> ۵ فرمان طومار یا رساندن آب رود به ۵ (هر طومار +۱، هر انباشت −۱).<br><b>اهل انباشت:</b> ۶ فرمان انباشت، کدخدای خودی در مقام سرجوی پس از ۴ انباشت، یا دو بار بی‌اعتمادی (هر بار ۳ رد پیاپی).</p>${Object.values(C).map(v=>`<p>${v[1]} <b>${v[0]}:</b> ${v[2]}</p>`).join('')}</details>`}
+const B=(t,k,v,cls='')=>`<button class="${cls}" data-k="${k}" data-v="${v}">${t}</button>`;
+function render(){if(!S)return;const i=S.players.findIndex(p=>p.id==me),u=S.players[i];
+if(S.phase=='lobby'){$('#app').innerHTML=`<div class="paper"><h2>کد اتاق: ${E(code)}</h2>لینک همین صفحه و این کد را برای دوستانت بفرست. جاهای خالی را کامپیوتر پر می‌کند.<p>${S.players.map(p=>`${C[p.c]?C[p.c][1]:'🎲'} ${E(p.name)}`).join('<br>')}</p>${host?'<button data-a="start">شروع مجلس آب</button>':u?'منتظر میزبان…':'در حال پیوستن…'}<button data-a="home" class="no">خروج</button></div>`;return}
+if(!u){$('#app').innerHTML='<div class="paper">این مجلس پر شده یا شروع شده است. <button data-a="home">برگشت</button></div>';return}
+$('#chat').style.display='block';
+let act='منتظر دیگران…';const ph=S.phase,others=S.players.map((p,j)=>j).filter(eligible);
+if(ph=='nom')act=i==S.mi?'سرجوی را نامزد کن:<br>'+others.map(j=>B(E(P(j).name),'nom',j)).join(''):`میراب (${E(P(S.mi).name)}) در حال انتخاب سرجوی است…`;
+if(ph=='vote')act=`آیا فرمان میرابی ${E(P(S.mi).name)} و سرجویی ${E(P(S.sj).name)} را مُهر می‌کنی؟<br>`+(i in S.votes?'مُهرت ثبت شد؛ منتظر بقیه…':B('مُهر می‌کنم ✅','vote',1)+B('رد می‌کنم','vote',0,'no'));
+if(ph=='mirab'&&i==S.mi)act='یک کارت را مخفیانه <b>حذف</b> کن:<br>'+S.hand.map((c,j)=>B(nm(c),'drop',j,'card '+c)).join('');
+if(ph=='sarjou'&&i==S.sj)act='فرمانی را که <b>جاری</b> می‌شود انتخاب کن:<br>'+S.hand.map((c,j)=>B(nm(c),'keep',j,'card '+c)).join('');
+if(ph=='veto'&&i==S.mi)act=`سرجوی فرمان ${nm(S.keep)} داد. وتو می‌کنی؟<br>`+B('وتو','veto',1,'no')+B('جاری شود','veto',0);
+if(ph=='end')act=`<h2>اهل ${nm(S.win)} پیروز شدند ${u.f==S.win?'🎉 بردی!':'، این بار باختی'}</h2>${S.why}<br><button data-a="home">بازی دوباره</button>`;
+let extra='';if(u.c=='qas'&&!S.used[i]&&(ph=='nom'||ph=='vote'))extra=B('🐎 تعویض کارت اقبال','qas',1);if(u.c=='baz'&&!S.used[i]&&S.dropped&&ph!='end')extra=B('⚖️ دیدن کارت حذف‌شده','peek',1);if(S.peek[i])extra=`کارت حذف‌شده: <b>${nm(S.peek[i])}</b> `+B('اعلام کن','tell',1);
+const tr=(f,n)=>`<div class="track">${[...Array(n)].map((_,j)=>`<b class="${j<S[f]?'f '+f:''}">${j<S[f]?'💧':j+1}</b>`).join('')}</div>`;
+$('#app').innerHTML=`<div class="seats">${S.players.map((p,j)=>`<div class="seat ${j==(ph=='sarjou'?S.sj:S.mi)?'on':''}"><i>${C[p.c][1]}</i>${E(p.name)}${j==i?' (تو)':''}<br>${C[p.c][0]}<br>${j==S.mi?'👑 میراب':j==S.sj?'🪣 سرجوی':''} ${ph=='vote'&&j in S.votes?'🔏':''}${ph=='end'||u.f=='A'&&p.f=='A'?' '+nm(p.f):''}</div>`).join('')}</div>
+<div class="paper"><h3>تو ${C[u.c][0]} و از اهل ${nm(u.f)} هستی</h3><small>${C[u.c][2]}</small></div>
+<div class="paper" style="text-align:center" aria-live="polite">${act}<div>${extra}</div></div>
+<div class="paper">طومار (۵)${tr('T',5)}انباشت (۶)${tr('A',6)}آب رود: ${S.water} از ۵<div class="tank"><div style="width:${S.water*20}%"></div></div>رد پیاپی: ${S.rej}/۳، بی‌اعتمادی: ${S.dis}/۲</div>
+<div class="paper log">${S.log.map(E).join('<br>')}</div>`;
+if(S.fx&&S.fx.join()!=lastFx){lastFx=S.fx.join();alertBox(S.fx[0]);$('.stamp:last-child').style.fontSize='3rem';tone(ph=='end'?880:330);if(ph=='end')for(let k=0;k<40;k++){const d=document.createElement('span');d.className='drop';d.textContent=S.win=='T'?'💧':'🏺';d.style.left=rnd(100)+'vw';d.style.animationDelay=Math.random()*2+'s';document.body.append(d);setTimeout(()=>d.remove(),5500)}}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id=='send'){const v=$('#msg').value.trim();if(v){$('#msg').value='';send('say',v)}return}
+if(d.k)return send(d.k,+d.v);
+if(d.a=='home'){remember();return home()}if(d.a=='start')return tx({t:'start'});
+const name=$('#name').value.trim()||'میهمان',c=$('#role').value||null,n=+$('#num').value;
+if(d.a=='solo'||d.a=='create')tx({t:'create',name,c,n,solo:d.a=='solo'});
+if(d.a=='join'){const r=$('#room').value.trim().replace(/[۰-۹]/g,x=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(x));/^\d{4}$/.test(r)?tx({t:'join',code:r,name,c}):alertBox('کد ۴ رقمی را وارد کن')}});
+$('#msg').onkeydown=e=>{if(e.key=='Enter')$('#send').click()};
+home();connect();
+</script></body></html>
